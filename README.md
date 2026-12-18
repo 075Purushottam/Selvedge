@@ -59,7 +59,11 @@ Optional save validates the inputs and stores a versioned record at `selvedge-pr
 
 `src/config.ts` contains disabled analytics, ads and affiliate settings. `Affiliate.astro` renders nothing until explicitly enabled with a real HTTPS approved URL and merchant name. If enabled later, it adds nearby commercial disclosure and `rel="sponsored noopener"`. Update About, Privacy and Affiliate Disclosure to match any changed integration; current text correctly describes disabled integrations. No ad slots/scripts are rendered. Future ads need a suitable consent/CMP implementation and must not obscure tool controls.
 
-## Cloudflare Pages instructions — no deployment performed
+## Cloudflare Pages deployment
+
+The site is live on Cloudflare Pages:
+
+- [Selvedge — A clear plan for beautiful curtains](https://021063a6.selvedge-6vr.pages.dev/)
 
 1. Complete LAUNCH.md and configure the final origin and public environment values.
 2. Connect a repository or upload the build manually using your chosen authorised workflow.
