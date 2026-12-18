@@ -1,0 +1,7 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { pages } from '../content/pages';
+export function getStaticPaths() { return Object.entries(pages).map(([slug,page])=>({params:{slug},props:{page}})); }
+const { page } = Astro.props;
+---
+<Layout title={page.title} description={page.description}><section class="container page-intro"><p class="breadcrumb"><a href="/">The workroom</a><span>/</span>{page.eyebrow.startsWith('MAKING')?'Making guides':page.eyebrow.split('/')[0].toLowerCase()}</p><p class="eyebrow">{page.eyebrow}</p><h1>{page.title}</h1></section><div class="container article-layout"><aside class="article-nav"><p class="eyebrow">IN THE WORKROOM</p><a href="/curtain-cutting-planner/">The cutting planner ↗</a><a href="/guides/measure-curtains-for-sewing/">Measuring guide</a><a href="/guides/half-drop-pattern-repeat/">Understanding repeats</a><a href="/guides/curtain-cutting-plan-example/">A worked example</a><a href="/methodology/">Method & limitations</a></aside><article class="article-body"><p class="lead">{page.lead}</p><div set:html={page.body} /></article></div></Layout>

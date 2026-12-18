@@ -1,0 +1,10 @@
+import { spawn } from 'node:child_process';
+import { createRequire } from 'node:module';
+import path from 'node:path';
+const require=createRequire(import.meta.url);
+const pkg=require.resolve('astro/package.json');
+const {bin}=require(pkg);
+const executable=path.resolve(path.dirname(pkg),typeof bin==='string'?bin:bin.astro);
+const child=spawn(process.execPath,[executable,...process.argv.slice(2)],{stdio:'inherit',env:{...process.env,ASTRO_TELEMETRY_DISABLED:'1'}});
+child.on('error',error=>{console.error(error.message);process.exitCode=1;});
+child.on('exit',code=>{process.exitCode=code??1;});

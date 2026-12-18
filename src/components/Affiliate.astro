@@ -1,0 +1,8 @@
+---
+import { siteConfig } from '../config';
+const a=siteConfig.affiliate;
+let valid=false;
+try { valid=a.enabled && !!a.merchantName.trim() && new URL(a.approvedUrl).protocol==='https:'; } catch { /* absent configuration renders nothing */ }
+---
+{valid && <aside class="container preview-note no-print"><p><strong>Advertisement · Affiliate link.</strong> We may earn a commission on a qualifying purchase. <a href={a.approvedUrl} rel="sponsored noopener" data-affiliate-link>{a.merchantName}</a>. <a href="/affiliate-disclosure/">Disclosure</a>.</p></aside>}
+<script>import { track } from '../lib/analytics'; document.querySelectorAll('[data-affiliate-link]').forEach(link=>link.addEventListener('click',()=>track('affiliate_outbound_click')));</script>

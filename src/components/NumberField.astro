@@ -1,0 +1,4 @@
+---
+const { id, label, value, hint, dimension = true, min = '0', max, step = 'any' } = Astro.props;
+---
+<div class="field"><label for={id}>{label}{dimension && <span class="unit-label" aria-hidden="true">cm</span>}</label><input type="number" id={id} name={id} value={value} min={min} max={max} step={step} required data-dimension={dimension ? 'true' : undefined} aria-describedby={hint ? `${id}-hint` : undefined} />{hint && <small id={`${id}-hint`}>{hint}</small>}</div>
